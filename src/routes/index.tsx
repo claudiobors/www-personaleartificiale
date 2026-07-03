@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Sparkles,
@@ -25,6 +25,7 @@ import {
   Brain,
   Phone,
   CheckCircle2,
+  Send,
 } from "lucide-react";
 
 // Custom SVG for Trello
@@ -103,7 +104,11 @@ function Home() {
   const [visibleMessages, setVisibleMessages] = useState<any[]>([]);
   const [msgIndex, setMsgIndex] = useState(0);
   const [isTyping, setIsTyping] = useState(false);
+  const [chatInput, setChatInput] = useState("");
+  const [demoRun, setDemoRun] = useState(0);
   const [faqOpen, setFaqOpen] = useState<number | null>(null);
+  const chatAreaRef = useRef<HTMLDivElement>(null);
+  const manualReplyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Stripe Checkout Modal States
   const [checkoutModalOpen, setCheckoutModalOpen] = useState(false);
@@ -142,37 +147,83 @@ function Home() {
     }
   };
 
-  // Run simulated chat on active demo change
+  // Restart the selected demo without resetting it between individual messages.
   useEffect(() => {
     setVisibleMessages([]);
     setMsgIndex(0);
     setIsTyping(false);
-    
-    let timer: any;
-    const loadNextMessage = () => {
-      if (msgIndex < activeDemo.messages.length) {
-        const nextMsg = activeDemo.messages[msgIndex];
-        if (nextMsg.sender === "agent" && (nextMsg.status === "thinking" || nextMsg.status === "acting")) {
-          setIsTyping(true);
-          timer = setTimeout(() => {
-            setVisibleMessages((prev) => [...prev, nextMsg]);
-            setIsTyping(false);
-            setMsgIndex((prev) => prev + 1);
-          }, 1500);
-        } else {
-          setIsTyping(true);
-          timer = setTimeout(() => {
-            setVisibleMessages((prev) => [...prev, nextMsg]);
-            setIsTyping(false);
-            setMsgIndex((prev) => prev + 1);
-          }, 2000);
-        }
-      }
-    };
+    setChatInput("");
+    if (manualReplyTimerRef.current) clearTimeout(manualReplyTimerRef.current);
+  }, [activeDemo, demoRun]);
 
-    loadNextMessage();
+  // Reveal one demo message at a time.
+  useEffect(() => {
+    if (msgIndex >= activeDemo.messages.length) return;
+
+    const nextMsg = activeDemo.messages[msgIndex];
+    const delay = nextMsg.sender === "agent" && nextMsg.status ? 1500 : 1000;
+    setIsTyping(nextMsg.sender === "agent");
+
+    const timer = setTimeout(() => {
+      setVisibleMessages((prev) => [...prev, nextMsg]);
+      setIsTyping(false);
+      setMsgIndex((prev) => prev + 1);
+    }, delay);
+
     return () => clearTimeout(timer);
-  }, [activeDemo, msgIndex]);
+  }, [activeDemo, demoRun, msgIndex]);
+
+  // Keep the latest message visible inside the phone, including on small screens.
+  useEffect(() => {
+    const chatArea = chatAreaRef.current;
+    if (!chatArea) return;
+    chatArea.scrollTo({ top: chatArea.scrollHeight, behavior: "smooth" });
+  }, [visibleMessages, isTyping]);
+
+  useEffect(() => {
+    return () => {
+      if (manualReplyTimerRef.current) clearTimeout(manualReplyTimerRef.current);
+    };
+  }, []);
+
+  const getManualReply = (message: string) => {
+    const normalized = message.toLocaleLowerCase("it");
+    if (normalized.includes("email") || normalized.includes("posta")) {
+      return "Certo. Posso controllare la posta, evidenziare le priorit\u00e0 e preparare una risposta pronta da approvare.";
+    }
+    if (normalized.includes("agenda") || normalized.includes("calendario") || normalized.includes("appuntamento")) {
+      return "Ricevuto. Posso verificare gli orari disponibili, fissare l'appuntamento e inviare gli inviti ai partecipanti.";
+    }
+    if (normalized.includes("fattura") || normalized.includes("documento") || normalized.includes("drive")) {
+      return "Posso leggere il documento, estrarre i dati principali, archiviarlo nella cartella corretta e ricordarti le scadenze.";
+    }
+    if (normalized.includes("trello") || normalized.includes("crm") || normalized.includes("cliente")) {
+      return "Perfetto. Posso aggiornare Trello o il CRM e preparare automaticamente le prossime attivit\u00e0.";
+    }
+    return "Messaggio ricevuto! Il tuo Personale Artificiale pu\u00f2 trasformare questa richiesta in attivit\u00e0 operative sui tuoi strumenti di lavoro.";
+  };
+
+  const handleChatSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const message = chatInput.trim();
+    if (!message) return;
+
+    // Stop the scripted demo and continue with the visitor's message.
+    setMsgIndex(activeDemo.messages.length);
+    setVisibleMessages((prev) => [...prev, { sender: "user", text: message }]);
+    setChatInput("");
+    setIsTyping(true);
+
+    if (manualReplyTimerRef.current) clearTimeout(manualReplyTimerRef.current);
+    manualReplyTimerRef.current = setTimeout(() => {
+      setVisibleMessages((prev) => [
+        ...prev,
+        { sender: "agent", text: getManualReply(message) },
+      ]);
+      setIsTyping(false);
+      manualReplyTimerRef.current = null;
+    }, 900);
+  };
 
   const toggleFaq = (index: number) => {
     setFaqOpen(faqOpen === index ? null : index);
@@ -405,20 +456,25 @@ function Home() {
                 </div>
 
                 {/* Chat Area */}
-                <div className="flex-1 overflow-y-auto p-4 space-y-3.5 text-xs flex flex-col justify-end">
+                <div
+                  ref={chatAreaRef}
+                  className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 text-xs touch-pan-y"
+                  aria-live="polite"
+                >
+                  <div className="min-h-full flex flex-col justify-end gap-3.5">
                   
                   {/* System greeting */}
-                  <div className="text-center text-[10px] text-zinc-500 py-1 bg-zinc-900/40 rounded-lg mx-6 mb-2">
+                  <div className="text-center text-[10px] text-zinc-500 py-1 bg-zinc-900/40 rounded-lg mx-2 sm:mx-6 mb-2">
                     🔒 Chat crittografata con WhatsApp Business API
                   </div>
 
                   {visibleMessages.map((msg, idx) => (
-                    <div 
-                      key={idx} 
-                      className={`flex flex-col max-w-[85%] ${msg.sender === "user" ? "self-end items-end" : "self-start items-start"}`}
+                    <div
+                      key={`${idx}-${msg.text}`}
+                      className={`flex flex-col max-w-[88%] ${msg.sender === "user" ? "self-end items-end" : "self-start items-start"}`}
                     >
                       <div 
-                        className={`p-3 rounded-2xl ${
+                        className={`p-3 rounded-2xl break-words ${
                           msg.sender === "user" 
                             ? "bg-purple-600 text-white rounded-tr-none" 
                             : msg.status === "thinking" 
@@ -445,17 +501,35 @@ function Home() {
                       <span className="w-1.5 h-1.5 bg-purple-500 rounded-full animate-bounce" style={{ animationDelay: "300ms" }} />
                     </div>
                   )}
+                  </div>
                 </div>
 
-                {/* Simulated Input */}
-                <div className="p-3 bg-zinc-900/90 border-t border-zinc-850 flex items-center gap-2">
-                  <div className="flex-1 bg-zinc-950 rounded-full px-3 py-2 text-[11px] text-zinc-500 border border-zinc-850">
-                    Messaggio...
-                  </div>
-                  <div className="w-7 h-7 rounded-full bg-purple-600 flex items-center justify-center text-white">
-                    <MessageSquare className="w-3.5 h-3.5" />
-                  </div>
-                </div>
+                {/* Interactive Input */}
+                <form
+                  onSubmit={handleChatSubmit}
+                  className="p-2.5 sm:p-3 bg-zinc-900/90 border-t border-zinc-850 flex items-center gap-2"
+                >
+                  <label htmlFor="hero-chat-input" className="sr-only">Scrivi un messaggio</label>
+                  <input
+                    id="hero-chat-input"
+                    type="text"
+                    value={chatInput}
+                    onChange={(event) => setChatInput(event.target.value)}
+                    placeholder="Scrivi un messaggio..."
+                    maxLength={240}
+                    autoComplete="off"
+                    enterKeyHint="send"
+                    className="min-w-0 flex-1 h-11 bg-zinc-950 rounded-full px-4 text-base text-zinc-200 placeholder:text-zinc-500 border border-zinc-800 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20"
+                  />
+                  <button
+                    type="submit"
+                    disabled={!chatInput.trim()}
+                    aria-label="Invia messaggio"
+                    className="w-11 h-11 shrink-0 rounded-full bg-purple-600 hover:bg-purple-500 active:scale-95 disabled:bg-zinc-800 disabled:text-zinc-600 disabled:cursor-not-allowed flex items-center justify-center text-white transition"
+                  >
+                    <Send className="w-4 h-4" />
+                  </button>
+                </form>
               </div>
             </div>
 
@@ -466,8 +540,11 @@ function Home() {
                 return (
                   <button
                     key={demo.id}
-                    onClick={() => setActiveDemo(demo)}
-                    className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 border transition-all duration-300 ${
+                    onClick={() => {
+                      setActiveDemo(demo);
+                      setDemoRun((run) => run + 1);
+                    }}
+                    className={`min-h-11 px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 border transition-all duration-300 ${
                       activeDemo.id === demo.id
                         ? "bg-purple-600/20 border-purple-500 text-purple-300 shadow-md shadow-purple-500/10"
                         : "bg-zinc-900/60 border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700"
