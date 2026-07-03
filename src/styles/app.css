@@ -23,6 +23,10 @@
       -apple-system,
       sans-serif;
     scroll-behavior: smooth;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    overflow-x: clip;
     @apply bg-zinc-950 text-zinc-100 antialiased;
     background-image:
       radial-gradient(
@@ -36,6 +40,23 @@
         transparent 30rem
       );
     background-attachment: fixed;
+  }
+
+  body {
+    min-width: 0;
+  }
+
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 767px) {
+    html,
+    body {
+      background-attachment: scroll;
+    }
   }
 
   /* Custom scrollbar */

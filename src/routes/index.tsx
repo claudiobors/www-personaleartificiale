@@ -261,16 +261,20 @@ function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 overflow-x-hidden selection:bg-brand-500 selection:text-white">
+    <div className="min-h-screen w-full max-w-full bg-zinc-950 text-zinc-100 overflow-x-clip selection:bg-brand-500 selection:text-white">
       {/* Decorative Glow Elements */}
       <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-brand-900/10 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute top-[800px] right-1/4 w-[600px] h-[600px] bg-blue-900/10 rounded-full blur-[150px] pointer-events-none" />
       <div className="absolute bottom-[1000px] left-10 w-[400px] h-[400px] bg-brand-900/5 rounded-full blur-[100px] pointer-events-none" />
 
       {/* Navigation */}
-      <header className="fixed top-0 left-0 w-full z-50 bg-zinc-950/80 backdrop-blur-md border-b border-zinc-900">
-        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-          <Link to="/" aria-label="Personale Artificiale - Home">
+      <header className="fixed inset-x-0 top-0 z-50 w-auto max-w-full bg-zinc-950/90 backdrop-blur-md border-b border-zinc-900">
+        <div className="mx-auto flex h-16 min-w-0 max-w-7xl items-center justify-between gap-3 px-4 sm:h-20 sm:px-6">
+          <Link
+            to="/"
+            aria-label="Personale Artificiale - Home"
+            className="min-w-0 max-w-[calc(100vw-6rem)] shrink overflow-hidden"
+          >
             <BrandLogo />
           </Link>
 
@@ -319,8 +323,12 @@ function Home() {
 
           {/* Mobile Menu Button */}
           <button
+            type="button"
+            aria-label={mobileMenuOpen ? "Chiudi menu" : "Apri menu"}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 text-zinc-400 hover:text-white transition-colors"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-zinc-800/80 text-zinc-300 transition-colors hover:border-zinc-700 hover:bg-zinc-900 hover:text-white md:hidden"
           >
             {mobileMenuOpen ? (
               <X className="w-6 h-6" />
@@ -337,33 +345,36 @@ function Home() {
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
-              className="md:hidden absolute top-20 left-0 w-full bg-zinc-950 border-b border-zinc-900 py-6 px-6 flex flex-col gap-5 shadow-2xl"
+              id="mobile-navigation"
+              role="navigation"
+              aria-label="Navigazione mobile"
+              className="absolute inset-x-0 top-16 flex max-h-[calc(100dvh-4rem)] w-auto max-w-full flex-col gap-2 overflow-y-auto overscroll-contain border-b border-zinc-800 bg-zinc-950 px-4 py-5 shadow-2xl backdrop-blur-xl sm:top-20 sm:max-h-[calc(100dvh-5rem)] sm:px-6 md:hidden"
             >
               <a
                 href="#come-funziona"
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-base text-zinc-400 hover:text-white transition-colors"
+                className="rounded-xl px-3 py-2.5 text-base text-zinc-300 transition-colors hover:bg-zinc-900 hover:text-white"
               >
                 Come Funziona
               </a>
               <a
                 href="#caratteristiche"
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-base text-zinc-400 hover:text-white transition-colors"
+                className="rounded-xl px-3 py-2.5 text-base text-zinc-300 transition-colors hover:bg-zinc-900 hover:text-white"
               >
                 Integrazioni
               </a>
               <a
                 href="#prezzi"
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-base text-zinc-400 hover:text-white transition-colors"
+                className="rounded-xl px-3 py-2.5 text-base text-zinc-300 transition-colors hover:bg-zinc-900 hover:text-white"
               >
                 Prezzi
               </a>
               <a
                 href="#faq"
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-base text-zinc-400 hover:text-white transition-colors"
+                className="rounded-xl px-3 py-2.5 text-base text-zinc-300 transition-colors hover:bg-zinc-900 hover:text-white"
               >
                 FAQ
               </a>
@@ -390,15 +401,15 @@ function Home() {
       </header>
 
       {/* Hero Section */}
-      <section className="pt-32 pb-24 md:pt-40 md:pb-32 px-6">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+      <section className="px-4 pb-20 pt-28 sm:px-6 sm:pb-24 sm:pt-32 md:pb-32 md:pt-40">
+        <div className="mx-auto grid min-w-0 max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Hero Left */}
-          <div className="lg:col-span-7 flex flex-col items-start text-left">
+          <div className="min-w-0 lg:col-span-7 flex flex-col items-start text-left">
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/30 text-brand-300 text-xs font-semibold mb-6 uppercase tracking-wider"
+              className="inline-flex max-w-full items-center gap-2 rounded-full bg-brand-500/10 px-3.5 py-1.5 border border-brand-500/30 text-brand-300 text-xs font-semibold mb-6 uppercase tracking-wider"
             >
               <Sparkles className="w-3.5 h-3.5 text-brand-400 animate-pulse" />
               Il tuo team AI, dentro WhatsApp
@@ -408,7 +419,7 @@ function Home() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.1] mb-6"
+              className="mb-6 max-w-full text-[clamp(2.25rem,11vw,3.75rem)] font-extrabold leading-[1.08] tracking-tight sm:text-5xl md:text-6xl"
             >
               Il lavoro ripetitivo,{" "}
               <span className="bg-gradient-to-r from-brand-400 via-brand-500 to-blue-400 bg-clip-text text-transparent">
@@ -454,23 +465,25 @@ function Home() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 1, delay: 0.5 }}
-              className="grid grid-cols-3 gap-8 mt-12 pt-8 border-t border-zinc-900 w-full max-w-md"
+              className="mt-10 grid w-full max-w-md min-w-0 grid-cols-3 gap-3 border-t border-zinc-900 pt-7 sm:mt-12 sm:gap-8 sm:pt-8"
             >
               <div>
-                <p className="text-2xl font-bold text-white">24/7</p>
-                <p className="text-xs text-zinc-500 uppercase font-semibold mt-1">
+                <p className="text-xl font-bold text-white sm:text-2xl">24/7</p>
+                <p className="mt-1 break-words text-[10px] font-semibold uppercase leading-tight text-zinc-500 sm:text-xs">
                   Continuità operativa
                 </p>
               </div>
               <div>
-                <p className="text-2xl font-bold text-white">OAuth</p>
-                <p className="text-xs text-zinc-500 uppercase font-semibold mt-1">
+                <p className="text-xl font-bold text-white sm:text-2xl">
+                  OAuth
+                </p>
+                <p className="mt-1 break-words text-[10px] font-semibold uppercase leading-tight text-zinc-500 sm:text-xs">
                   Accessi controllati
                 </p>
               </div>
               <div>
-                <p className="text-2xl font-bold text-white">Zero</p>
-                <p className="text-xs text-zinc-500 uppercase font-semibold mt-1">
+                <p className="text-xl font-bold text-white sm:text-2xl">Zero</p>
+                <p className="mt-1 break-words text-[10px] font-semibold uppercase leading-tight text-zinc-500 sm:text-xs">
                   Nuovi strumenti
                 </p>
               </div>
@@ -482,7 +495,7 @@ function Home() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8 }}
-            className="lg:col-span-5 flex flex-col items-center justify-center"
+            className="w-full min-w-0 lg:col-span-5 flex flex-col items-center justify-center"
           >
             {/* Phone Frame */}
             <div className="w-full max-w-[360px] aspect-[9/19] rounded-[48px] bg-zinc-900 p-3.5 border-4 border-zinc-800 shadow-2xl relative ring-1 ring-white/10 glow-brand">
@@ -1008,7 +1021,9 @@ function Home() {
                     <span className="text-sm font-medium text-zinc-400">
                       Canone personalizzato
                     </span>
-                    <span className="text-2xl font-bold text-white">~€500</span>
+                    <span className="text-xl font-bold text-white sm:text-2xl">
+                      ~€500
+                    </span>
                     <span className="text-zinc-500 text-xs">/mo</span>
                   </div>
                   <div className="text-xs text-brand-400 font-semibold mt-1">
