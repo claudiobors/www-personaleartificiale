@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
-    "start": "bun run serve.ts",
+    "start": "node server.mjs",
     "publish": "bash ./publish.sh",
     "format": "prettier --write ."
   },
