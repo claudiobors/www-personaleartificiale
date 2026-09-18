@@ -39,12 +39,12 @@ function AdsLandingPage() {
     setup: 999,
     badge: "Consigliato per Te",
     features: [
-      "Fino a 3 Agenti AI cooperanti",
-      "Integrazione WhatsApp e Telegram",
-      "Connessione Google Workspace completa",
-      "Gestione Trello, Asana o CRM proprietario",
-      "Supporto RAG per caricamento PDF illimitati",
-      "Modifica del Tone of Voice personalizzata",
+      "Fino a 3 assistenti digitali coordinati",
+      "Uso semplice da WhatsApp o Telegram",
+      "Email, agenda e documenti collegati",
+      "Aggiornamento di clienti e attività",
+      "Risposte basate sui documenti che carichi",
+      "Server, modelli IA, token e aggiornamenti inclusi",
     ],
   };
 
@@ -55,12 +55,12 @@ function AdsLandingPage() {
       setup: 399,
       badge: "Ideale per Freelance & Artigiani",
       features: [
-        "1 Agente AI dedicato su WhatsApp",
-        "Configurazione Tone of Voice personalizzato",
-        "Lettura e sintesi documenti (PDF, Docx)",
-        "Integrazione Google Calendar & Email",
-        "Archiviazione automatica su Google Drive",
-        "Setup guidato iniziale in 15 minuti",
+        "1 assistente digitale dedicato su WhatsApp",
+        "Configurazione guidata sul tuo modo di lavorare",
+        "Lettura e riassunto dei documenti",
+        "Aiuto con agenda ed email",
+        "Organizzazione automatica dei documenti",
+        "Server, modelli IA, token e aggiornamenti inclusi",
       ],
     };
   } else if (currentCost > 2500) {
@@ -70,12 +70,12 @@ function AdsLandingPage() {
       setup: 3500,
       badge: "Soluzione Aziendale Avanzata",
       features: [
-        "Agenti AI illimitati e personalizzati",
-        "Integrazione ERP aziendali complessi",
-        "Canale WhatsApp Business dedicato",
-        "SLA e supporto dedicato 24/7",
-        "Database vettoriale privato e on-premise",
-        "Training AI avanzato continuativo",
+        "Assistenti digitali personalizzati",
+        "Collegamenti ai gestionali aziendali",
+        "Canale di lavoro dedicato",
+        "Assistenza dedicata con tempi concordati",
+        "Ambiente dati privato e dedicato",
+        "Aggiornamenti e nuove abilità inclusi",
       ],
     };
   }
@@ -92,20 +92,24 @@ function AdsLandingPage() {
 
   const faqs = [
     {
-      q: "Come fa un dipendente AI a costare così poco rispetto a un umano?",
-      a: "Il software automatizza attività digitali ripetitive e viene configurato sui tuoi flussi. Il confronto economico dipende dal tempo impiegato oggi, dal volume delle attività e dal livello di supervisione richiesto.",
+      q: "Perché costa meno del tempo che impiego oggi?",
+      a: "Perché automatizza attività digitali ripetitive. Il risparmio reale dipende dalle ore che impieghi oggi, dal volume di lavoro e dalle attività che scegli di delegare.",
     },
     {
-      q: "L'agente AI fa errori? Come posso controllarlo?",
-      a: "Gli agenti operano secondo le linee guida impostate nel Wizard iniziale (Tone of Voice, manuali operativi e PDF inseriti). Nel piano 'L'Ufficio Digitale' e 'Enterprise' è possibile impostare un flusso di approvazione 'Human-in-the-loop': l'agente prepara la mail o l'azione e ti chiede conferma su WhatsApp prima di inviarla.",
+      q: "Può sbagliare? Posso controllare quello che fa?",
+      a: "Sì, un sistema di IA può commettere errori. Per questo definiamo regole chiare e, per le azioni delicate, può preparare il lavoro e chiederti conferma prima di procedere.",
     },
     {
-      q: "Ho bisogno di competenze tecniche per usarlo?",
-      a: "Assolutamente no. I tuoi clienti e collaboratori comunicano con l'agente AI tramite normalissimi messaggi di testo o vocali su WhatsApp o Telegram, esattamente come farebbero con un assistente umano. Tutta la complessità tecnica è gestita invisibilmente nei sistemi aziendali.",
+      q: "Devo essere esperto di tecnologia?",
+      a: "No. Gli scrivi con un messaggio o un vocale, come faresti con un collaboratore. Alla configurazione tecnica e ai collegamenti pensiamo noi.",
     },
     {
-      q: "Quali software aziendali potete integrare?",
-      a: "Fuori dalla scatola integriamo Google Workspace (Gmail, Calendar, Drive), Microsoft 365, Trello, Asana, Notion, Slack e i principali CRM (Salesforce, HubSpot, Pipedrive). Per flussi personalizzati o ERP proprietari, il nostro team Enterprise può sviluppare connettori ad-hoc.",
+      q: "Devo pagare server, VPS, modelli di IA o token a parte?",
+      a: "No. Il canone include infrastruttura, server o VPS, accesso ai modelli di IA, token e consumi previsti dal piano, manutenzione e aggiornamenti periodici. Non servono abbonamenti tecnici separati.",
+    },
+    {
+      q: "Quali strumenti può usare?",
+      a: "Può lavorare con email, calendario, documenti, Trello e diversi gestionali. Prima di iniziare verifichiamo insieme quali collegamenti servono davvero alla tua attività.",
     },
   ];
 
@@ -134,7 +138,7 @@ function AdsLandingPage() {
             href="#calculator"
             className="px-4 py-2 rounded-lg bg-slate-900 border border-slate-800 text-sm font-semibold hover:bg-slate-800 hover:border-slate-700 transition-all"
           >
-            Calcola ROI
+            Calcola il risparmio
           </a>
         </div>
       </header>
@@ -143,21 +147,20 @@ function AdsLandingPage() {
       <section className="relative max-w-5xl mx-auto px-6 pt-16 pb-12 text-center">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-semibold mb-6">
           <Sparkles className="w-3.5 h-3.5" />
-          <span>Ottimizzato per Professionisti e PMI</span>
+          <span>Scopri quante ore puoi liberare</span>
         </div>
 
         <h1 className="text-4xl md:text-6xl font-black tracking-tight leading-none mb-6">
-          Quanto vale il tempo che puoi liberare? <br />
+          Quanto tempo perdi ogni mese nelle attività ripetitive? <br />
           <span className="bg-clip-text text-transparent bg-gradient-to-r from-brand-400 via-cyan-500 to-blue-400">
-            Calcola il potenziale risparmio.
+            Trasformalo in ore per il lavoro che conta.
           </span>
         </h1>
 
         <p className="text-lg md:text-xl text-slate-400 max-w-3xl mx-auto mb-10 leading-relaxed">
-          Pianificare riunioni, compilare Trello, archiviare fatture, smistare
-          email... Un assistente virtuale personalizzato vive su{" "}
-          <strong>WhatsApp</strong> ed esegue le tue azioni aziendali in
-          automatico. Scopri quanto stai perdendo ogni mese.
+          Email, appuntamenti, fatture e aggiornamenti manuali consumano tempo
+          ogni giorno. Inserisci pochi dati e ottieni una stima semplice delle
+          ore e del valore che puoi recuperare.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -165,7 +168,7 @@ function AdsLandingPage() {
             href="#calculator"
             className="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-brand-600 to-blue-600 font-bold hover:shadow-lg hover:shadow-brand-500/20 hover:scale-[1.02] transition-all flex items-center justify-center gap-2 text-white"
           >
-            Calcola il Tuo Risparmio AI
+            Calcola ore e valore
             <ArrowRight className="w-5 h-5" />
           </a>
           <Link
@@ -191,11 +194,11 @@ function AdsLandingPage() {
             <div className="lg:col-span-5 space-y-8">
               <div>
                 <h2 className="text-2xl md:text-3xl font-bold mb-2">
-                  Calcolatore ROI AI
+                  Calcola il valore del tempo che puoi liberare
                 </h2>
                 <p className="text-sm text-slate-400">
-                  Modifica i parametri per simulare i costi della tua
-                  operatività manuale corrente.
+                  Indica quanto vale un'ora del tuo lavoro e quante ore dedichi
+                  ogni giorno alle attività ripetitive.
                 </p>
               </div>
 
@@ -221,7 +224,7 @@ function AdsLandingPage() {
                 />
                 <div className="flex justify-between text-xs text-slate-500">
                   <span>€15</span>
-                  <span>Freelance Medio (e.g. €40)</span>
+                  <span>Esempio: €40</span>
                   <span>€150</span>
                 </div>
               </div>
@@ -231,7 +234,7 @@ function AdsLandingPage() {
                 <div className="flex justify-between items-center text-sm font-semibold">
                   <span className="text-slate-300 flex items-center gap-1.5">
                     <Clock className="w-4 h-4 text-blue-400" />
-                    Ore/giorno in admin e ripetitivi
+                    Ore al giorno in attività ripetitive
                   </span>
                   <span className="text-blue-400 text-lg">
                     {hoursPerDay} {hoursPerDay === 1 ? "ora" : "ore"}/giorno
@@ -248,8 +251,8 @@ function AdsLandingPage() {
                 />
                 <div className="flex justify-between text-xs text-slate-500">
                   <span>1 ora</span>
-                  <span>Fatture, email, CRM (e.g. 3h)</span>
-                  <span>8 ore (Full-time)</span>
+                  <span>Esempio: 3 ore</span>
+                  <span>8 ore</span>
                 </div>
               </div>
 
@@ -274,7 +277,7 @@ function AdsLandingPage() {
                 />
                 <div className="flex justify-between text-xs text-slate-500">
                   <span>10 giorni</span>
-                  <span>Standard lavorativo (e.g. 20)</span>
+                  <span>Esempio: 20</span>
                   <span>30 giorni</span>
                 </div>
               </div>
@@ -285,7 +288,7 @@ function AdsLandingPage() {
                 </div>
                 <div>
                   <div className="text-xs text-slate-500 font-semibold uppercase tracking-wider">
-                    Costo Attuale Operativo
+                    Valore del tempo usato oggi
                   </div>
                   <div className="text-2xl font-black text-red-400">
                     €{currentCost.toLocaleString()}{" "}
@@ -302,14 +305,14 @@ function AdsLandingPage() {
               {/* Visual Side-by-Side Comparison */}
               <div className="space-y-4">
                 <h3 className="text-xs uppercase tracking-widest text-slate-500 font-black flex items-center gap-2">
-                  <Scale className="w-4 h-4" /> Confronto Costo Mensile
+                  <Scale className="w-4 h-4" /> Confronto mensile indicativo
                 </h3>
 
                 <div className="space-y-3">
                   {/* Current Cost Bar */}
                   <div className="space-y-1">
                     <div className="flex justify-between text-xs text-slate-400">
-                      <span>Costo Lavoro Manuale</span>
+                      <span>Valore del lavoro manuale</span>
                       <span className="font-bold text-red-400">
                         €{currentCost}
                       </span>
@@ -322,7 +325,7 @@ function AdsLandingPage() {
                         transition={{ duration: 0.3 }}
                       />
                       <span className="text-xs font-semibold text-slate-300 relative z-10">
-                        Lavoro Manuale Ripetitivo
+                        Attività ripetitive
                       </span>
                       <span className="text-xs font-bold text-red-400 relative z-10">
                         €{currentCost}/mese
@@ -349,7 +352,7 @@ function AdsLandingPage() {
                       />
                       <span className="text-xs font-semibold text-slate-300 relative z-10 flex items-center gap-1.5">
                         <Sparkles className="w-3.5 h-3.5 text-brand-400 animate-spin-slow" />
-                        Agente AI (WhatsApp)
+                        Personale Artificiale
                       </span>
                       <span className="text-xs font-bold text-brand-400 relative z-10">
                         €{recommendedPlan.monthly}/mese
@@ -363,35 +366,35 @@ function AdsLandingPage() {
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                 <div className="p-4 rounded-2xl bg-brand-500/5 border border-brand-500/10 text-center">
                   <div className="text-xs text-slate-500 font-semibold uppercase tracking-wider mb-1">
-                    Risparmio Mensile
+                    Valore recuperabile al mese
                   </div>
                   <div className="text-xl md:text-2xl font-black text-brand-400">
                     €{netSavingsMonthly.toLocaleString()}
                   </div>
                   <div className="text-[10px] text-slate-400 mt-1">
-                    Spesi al posto del manuale
+                    Stima dopo il canone
                   </div>
                 </div>
                 <div className="p-4 rounded-2xl bg-emerald-500/5 border border-emerald-500/10 text-center">
                   <div className="text-xs text-slate-500 font-semibold uppercase tracking-wider mb-1">
-                    Risparmio Annuale
+                    Valore recuperabile in un anno
                   </div>
                   <div className="text-xl md:text-2xl font-black text-emerald-400">
                     €{netSavingsYearly.toLocaleString()}
                   </div>
                   <div className="text-[10px] text-slate-400 mt-1">
-                    Denaro netto salvato
+                    Stima indicativa
                   </div>
                 </div>
                 <div className="p-4 rounded-2xl bg-blue-500/5 border border-blue-500/10 text-center col-span-2 md:col-span-1">
                   <div className="text-xs text-slate-500 font-semibold uppercase tracking-wider mb-1">
-                    Efficienza ROI
+                    Ore liberabili al mese
                   </div>
                   <div className="text-xl md:text-2xl font-black text-blue-400">
-                    {roiMultiplier}x Più Economico
+                    {hoursWasted} ore
                   </div>
                   <div className="text-[10px] text-slate-400 mt-1">
-                    Rispetto al tuo costo orario
+                    Tempo oggi usato in attività ripetitive
                   </div>
                 </div>
               </div>
@@ -425,6 +428,13 @@ function AdsLandingPage() {
                   </div>
                 </div>
 
+                <div className="mt-5 rounded-2xl border border-brand-500/20 bg-brand-500/10 p-4 text-sm leading-relaxed text-brand-100">
+                  <strong>Tutto incluso nel canone:</strong> server o VPS,
+                  modelli di IA, token e consumi previsti dal piano,
+                  manutenzione, aggiornamenti periodici e nuove abilità
+                  disponibili per il piano.
+                </div>
+
                 <div className="pt-6 grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
                   {recommendedPlan.features.map((feature, i) => (
                     <div
@@ -455,12 +465,12 @@ function AdsLandingPage() {
       <section className="relative max-w-7xl mx-auto px-6 py-16 border-t border-slate-900">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="text-3xl md:text-4xl font-extrabold mb-4">
-            Zero curva di apprendimento. Usa WhatsApp.
+            Niente programmi complicati: gli scrivi in chat
           </h2>
           <p className="text-slate-400">
-            L'agente AI si collega ai software aziendali che usi già. Tu o il
-            tuo team dovete solo inviargli un messaggio di testo o vocale,
-            esattamente come fareste con un collega umano.
+            Personale Artificiale lavora con gli strumenti che usi già. Tu gli
+            mandi un messaggio o un vocale e ricevi aiuto sulle attività
+            concordate.
           </p>
         </div>
 
@@ -469,7 +479,7 @@ function AdsLandingPage() {
             <div className="w-12 h-12 rounded-xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center text-brand-400">
               <Mail className="w-6 h-6" />
             </div>
-            <h3 className="text-lg font-bold">Gestione Email Intelligente</h3>
+            <h3 className="text-lg font-bold">Ti aiuta con le email</h3>
             <p className="text-sm text-slate-400 leading-relaxed">
               L'agente legge, categorizza e scrive bozze di risposte
               personalizzate su Gmail/Outlook. Ti notifica su WhatsApp solo le
@@ -481,7 +491,7 @@ function AdsLandingPage() {
             <div className="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
               <Calendar className="w-6 h-6" />
             </div>
-            <h3 className="text-lg font-bold">Pianificazione Appuntamenti</h3>
+            <h3 className="text-lg font-bold">Organizza gli appuntamenti</h3>
             <p className="text-sm text-slate-400 leading-relaxed">
               Basta inviare un vocale: "Fissami una call di 30 min con Marco
               domani pomeriggio". L'agente controlla Google Calendar, trova lo
@@ -493,11 +503,11 @@ function AdsLandingPage() {
             <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
               <Folder className="w-6 h-6" />
             </div>
-            <h3 className="text-lg font-bold">Archiviazione Documenti</h3>
+            <h3 className="text-lg font-bold">Mette in ordine i documenti</h3>
             <p className="text-sm text-slate-400 leading-relaxed">
               Carica una fattura, un preventivo o una foto di una ricevuta su
-              WhatsApp. L'agente AI estrae i dati con l'OCR, la rinomina in modo
-              logico e la archivia nella giusta cartella Google Drive.
+              WhatsApp. Legge i dati utili, la rinomina in modo logico e la
+              archivia nella giusta cartella Google Drive.
             </p>
           </div>
         </div>
@@ -506,7 +516,7 @@ function AdsLandingPage() {
       {/* Onboarding Showcase (How it Works) */}
       <section className="relative max-w-5xl mx-auto px-6 py-12 border-t border-slate-900 text-center">
         <h2 className="text-3xl md:text-4xl font-extrabold mb-12">
-          Attivazione in 3 semplici step
+          Partiamo insieme, in 3 passi
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
           <div className="space-y-3 relative">
@@ -514,11 +524,11 @@ function AdsLandingPage() {
               1
             </div>
             <h3 className="text-lg font-bold text-white">
-              Completa il Checkout
+              Scegli cosa vuoi delegare
             </h3>
             <p className="text-sm text-slate-400 leading-relaxed">
-              Seleziona il piano ideale calcolato sopra ed effettua l'acquisto
-              sicuro su Stripe con fatturazione automatica.
+              Individuiamo le attività ripetitive che consumano più ore e
+              scegliamo il piano adatto.
             </p>
           </div>
           <div className="space-y-3 relative">
@@ -526,23 +536,21 @@ function AdsLandingPage() {
               2
             </div>
             <h3 className="text-lg font-bold text-white">
-              Wizard di Configurazione
+              Prepariamo il servizio
             </h3>
             <p className="text-sm text-slate-400 leading-relaxed">
-              Accedi alla dashboard per definire il nome, le regole dell'agente
-              e carica i PDF informativi della tua attività.
+              Colleghiamo gli strumenti necessari e impostiamo regole, documenti
+              e conferme.
             </p>
           </div>
           <div className="space-y-3 relative">
             <div className="w-8 h-8 rounded-full bg-emerald-600 flex items-center justify-center text-sm font-bold text-white shadow-lg">
               3
             </div>
-            <h3 className="text-lg font-bold text-white">
-              Inquadra il QR Code
-            </h3>
+            <h3 className="text-lg font-bold text-white">Comincia a usarlo</h3>
             <p className="text-sm text-slate-400 leading-relaxed">
-              Inquadra il codice QR generato usando l'applicazione WhatsApp o
-              Telegram del tuo smartphone e l'agente AI sarà attivo al 100%!
+              Gli scrivi in chat e inizi a delegare il lavoro concordato, con il
+              nostro supporto.
             </p>
           </div>
         </div>
@@ -596,9 +604,8 @@ function AdsLandingPage() {
             Riprenditi il controllo del tuo tempo.
           </h2>
           <p className="text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
-            Unisciti ai professionisti che risparmiano fino a mezza giornata
-            lavorativa ogni giorno. Calcola la tua efficienza e sblocca il
-            potere della forza lavoro digitale.
+            Calcola quante ore dedichi oggi al lavoro ripetitivo e scopri quanto
+            tempo puoi riportare su clienti, vendite e decisioni importanti.
           </p>
           <div className="flex justify-center">
             <Link

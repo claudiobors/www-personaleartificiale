@@ -13,7 +13,6 @@ import {
   Lock,
   Database,
   Shield,
-  Minus,
   HelpCircle,
   Menu,
   X,
@@ -281,7 +280,7 @@ function Home() {
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-8">
             <a
-              href="#come-funziona"
+              href="#caratteristiche"
               className="text-sm text-zinc-400 hover:text-white transition-colors"
             >
               Come Funziona
@@ -311,7 +310,7 @@ function Home() {
               to="/roi"
               className="px-5 py-2.5 rounded-xl text-sm font-medium border border-zinc-800 hover:border-zinc-700 hover:bg-zinc-900/50 transition-all"
             >
-              Calcola il ROI
+              Calcola il risparmio
             </Link>
             <a
               href="#prezzi"
@@ -351,7 +350,7 @@ function Home() {
               className="absolute inset-x-0 top-16 flex max-h-[calc(100dvh-4rem)] w-auto max-w-full flex-col gap-2 overflow-y-auto overscroll-contain border-b border-zinc-800 bg-zinc-950 px-4 py-5 shadow-2xl backdrop-blur-xl sm:top-20 sm:max-h-[calc(100dvh-5rem)] sm:px-6 md:hidden"
             >
               <a
-                href="#come-funziona"
+                href="#caratteristiche"
                 onClick={() => setMobileMenuOpen(false)}
                 className="rounded-xl px-3 py-2.5 text-base text-zinc-300 transition-colors hover:bg-zinc-900 hover:text-white"
               >
@@ -385,7 +384,7 @@ function Home() {
                   onClick={() => setMobileMenuOpen(false)}
                   className="w-full text-center py-3 rounded-xl text-sm font-medium border border-zinc-800 hover:bg-zinc-900 transition-all"
                 >
-                  Calcola il ROI
+                  Calcola il risparmio
                 </Link>
                 <a
                   href="#prezzi"
@@ -412,7 +411,7 @@ function Home() {
               className="inline-flex max-w-full items-center gap-2 rounded-full bg-brand-500/10 px-3.5 py-1.5 border border-brand-500/30 text-brand-300 text-xs font-semibold mb-6 uppercase tracking-wider"
             >
               <Sparkles className="w-3.5 h-3.5 text-brand-400 animate-pulse" />
-              Il tuo team AI, dentro WhatsApp
+              Un aiuto concreto, più ore per te
             </motion.div>
 
             <motion.h1
@@ -421,9 +420,9 @@ function Home() {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="mb-6 max-w-full text-[clamp(2.25rem,11vw,3.75rem)] font-extrabold leading-[1.08] tracking-tight sm:text-5xl md:text-6xl"
             >
-              Il lavoro ripetitivo,{" "}
+              Un aiuto concreto che ti restituisce{" "}
               <span className="bg-gradient-to-r from-brand-400 via-brand-500 to-blue-400 bg-clip-text text-transparent">
-                delegato all'AI.
+                ore ogni settimana.
               </span>{" "}
               Tu resti al comando.
             </motion.h1>
@@ -434,9 +433,9 @@ function Home() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="text-lg text-zinc-400 mb-10 max-w-2xl leading-relaxed"
             >
-              Scrivi o parla come faresti con un collega. Personale Artificiale
-              organizza l'agenda, prepara le email, aggiorna il CRM e archivia i
-              documenti nei tuoi strumenti di ogni giorno.
+              Gli scrivi su WhatsApp come faresti con un collaboratore. Ti aiuta
+              con email, appuntamenti, documenti e attività ripetitive, così
+              puoi dedicare più tempo ai clienti e al lavoro che conta.
             </motion.p>
 
             <motion.div
@@ -446,17 +445,17 @@ function Home() {
               className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto"
             >
               <a
-                href="#prezzi"
+                href="/roi"
                 className="px-8 py-4 rounded-xl text-base font-semibold bg-gradient-to-r from-brand-600 to-blue-500 hover:from-brand-500 hover:to-blue-400 text-white shadow-xl shadow-brand-500/20 hover:shadow-brand-500/30 flex items-center justify-center gap-2.5 transition-all duration-300 group"
               >
-                Scopri i piani
+                Calcola le ore che puoi liberare
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </a>
               <a
-                href="#come-funziona"
+                href="#caratteristiche"
                 className="px-8 py-4 rounded-xl text-base font-medium border border-zinc-800 hover:border-zinc-700 hover:bg-zinc-900/50 flex items-center justify-center gap-2 transition-all"
               >
-                Come funziona
+                Scopri come ti aiuta
               </a>
             </motion.div>
 
@@ -468,23 +467,27 @@ function Home() {
               className="mt-10 grid w-full max-w-md min-w-0 grid-cols-3 gap-3 border-t border-zinc-900 pt-7 sm:mt-12 sm:gap-8 sm:pt-8"
             >
               <div>
-                <p className="text-xl font-bold text-white sm:text-2xl">24/7</p>
+                <p className="text-xl font-bold text-white sm:text-2xl">
+                  Ogni giorno
+                </p>
                 <p className="mt-1 break-words text-[10px] font-semibold uppercase leading-tight text-zinc-500 sm:text-xs">
-                  Continuità operativa
+                  Aiuto operativo
                 </p>
               </div>
               <div>
                 <p className="text-xl font-bold text-white sm:text-2xl">
-                  OAuth
+                  Più ore
                 </p>
                 <p className="mt-1 break-words text-[10px] font-semibold uppercase leading-tight text-zinc-500 sm:text-xs">
-                  Accessi controllati
+                  Per ciò che conta
                 </p>
               </div>
               <div>
-                <p className="text-xl font-bold text-white sm:text-2xl">Zero</p>
+                <p className="text-xl font-bold text-white sm:text-2xl">
+                  1 canone
+                </p>
                 <p className="mt-1 break-words text-[10px] font-semibold uppercase leading-tight text-zinc-500 sm:text-xs">
-                  Nuovi strumenti
+                  Tutto incluso
                 </p>
               </div>
             </motion.div>
@@ -676,15 +679,16 @@ function Home() {
       <section id="come-funziona" className="py-24 md:py-32 px-6">
         <div className="max-w-5xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-300 text-xs font-semibold mb-6 uppercase tracking-wider">
-            Onboarding Fulmineo
+            Partiamo insieme
           </div>
 
           <h2 className="text-3xl sm:text-4xl font-extrabold mb-4 tracking-tight">
-            Pronto a lavorare in 3 semplici passi
+            Lo mettiamo al lavoro con te, in 3 passi
           </h2>
           <p className="text-zinc-400 text-lg mb-20 max-w-2xl mx-auto">
-            Nessuna programmazione, nessuna configurazione server. Scegli un
-            piano, inserisci i file di conoscenza ed inquadra il codice QR.
+            Non devi essere esperto di tecnologia. Ci racconti cosa ti porta via
+            tempo, colleghiamo gli strumenti necessari e ti mostriamo come
+            usarlo.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 relative">
@@ -700,11 +704,11 @@ function Home() {
                 <Lock className="w-6 h-6 text-brand-400" />
               </div>
               <h3 className="text-lg font-bold text-zinc-100 mb-3">
-                Scegli e Acquista
+                Scegli cosa delegare
               </h3>
               <p className="text-zinc-400 text-sm leading-relaxed">
-                Completa l'acquisto sicuro con Stripe. Verrai reindirizzato
-                all'istante sulla dashboard utente.
+                Partiamo dalle attività che ripeti ogni giorno e dalle ore che
+                vuoi recuperare.
               </p>
             </div>
 
@@ -717,11 +721,11 @@ function Home() {
                 <Brain className="w-6 h-6 text-blue-400" />
               </div>
               <h3 className="text-lg font-bold text-zinc-100 mb-3">
-                Configura & Allena
+                Gli insegniamo come lavori
               </h3>
               <p className="text-zinc-400 text-sm leading-relaxed">
-                Seleziona il tono di voce e carica PDF (listini, FAQ, cataloghi)
-                per formare l'AI sul tuo business.
+                Colleghiamo email, agenda e documenti. Le tue regole e i tuoi
+                file gli spiegano come aiutarti.
               </p>
             </div>
 
@@ -734,11 +738,11 @@ function Home() {
                 <Zap className="w-6 h-6 text-brand-400" />
               </div>
               <h3 className="text-lg font-bold text-zinc-100 mb-3">
-                Scansiona e Attiva
+                Comincia a usarlo
               </h3>
               <p className="text-zinc-400 text-sm leading-relaxed">
-                Inquadra il codice QR con WhatsApp per collegare l'agente. Da
-                questo momento è operativo h24.
+                Gli scrivi in chat e gli affidi le attività concordate. Se
+                serve, ti chiede conferma prima di agire.
               </p>
             </div>
           </div>
@@ -756,12 +760,11 @@ function Home() {
               Cosa Può Fare Per Te
             </div>
             <h2 className="text-3xl sm:text-4xl font-extrabold mb-4 tracking-tight">
-              Un assistente completo per liberare il tuo tempo
+              Un aiuto concreto nelle attività di ogni giorno
             </h2>
             <p className="text-zinc-400 text-lg leading-relaxed">
-              Il tuo dipendente virtuale non si limita a rispondere: agisce
-              direttamente sui tuoi applicativi, automatizzando i flussi
-              quotidiani ripetitivi.
+              Non devi imparare un nuovo programma: gli scrivi in modo naturale
+              e lui lavora con gli strumenti che usi già.
             </p>
           </div>
 
@@ -772,12 +775,11 @@ function Home() {
                 <Mail className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-bold text-white mb-3">
-                Triage & Gestione Email
+                Ti aiuta con le email
               </h3>
               <p className="text-zinc-400 text-sm leading-relaxed">
-                Filtra la posta in arrivo, individua le priorità urgenti, scrive
-                bozze di risposta professionali e ti aggiorna via chat sulle
-                novità.
+                Separa le email importanti, prepara le risposte e ti avvisa
+                quando serve una tua decisione.
               </p>
             </div>
 
@@ -787,12 +789,11 @@ function Home() {
                 <Calendar className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-bold text-white mb-3">
-                Pianificazione Agenda
+                Organizza l'agenda
               </h3>
               <p className="text-zinc-400 text-sm leading-relaxed">
-                Gestisce prenotazioni, fissa riunioni di allineamento su Google
-                Calendar, invia inviti email automatici ed evita conflitti di
-                orari.
+                Trova gli orari liberi, fissa gli appuntamenti e invia gli
+                inviti senza farti perdere tempo.
               </p>
             </div>
 
@@ -802,11 +803,11 @@ function Home() {
                 <Folder className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-bold text-white mb-3">
-                Archiviazione Intelligente
+                Mette in ordine i documenti
               </h3>
               <p className="text-zinc-400 text-sm leading-relaxed">
-                Inoltra file, fatture o PDF via WhatsApp. L'agente li analizza,
-                estrae i dati chiave e li cataloga con ordine su Google Drive.
+                Gli inoltri una fattura o un PDF: legge i dati utili e salva il
+                file nella cartella corretta.
               </p>
             </div>
 
@@ -816,12 +817,11 @@ function Home() {
                 <Trello className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-bold text-white mb-3">
-                Aggiornamento CRM & Trello
+                Aggiorna clienti e attività
               </h3>
               <p className="text-zinc-400 text-sm leading-relaxed">
-                Monitora lo stato di avanzamento delle attività, crea e muove
-                schede su Trello o Asana, e aggiorna i dettagli dei clienti sul
-                CRM aziendale.
+                Aggiorna le schede di lavoro e le informazioni dei clienti,
+                evitando inserimenti manuali ripetitivi.
               </p>
             </div>
 
@@ -831,12 +831,11 @@ function Home() {
                 <Database className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-bold text-white mb-3">
-                Memoria e Conoscenza RAG
+                Impara dai tuoi documenti
               </h3>
               <p className="text-zinc-400 text-sm leading-relaxed">
-                Carica listini prezzi e file PDF. Grazie al sistema di memoria
-                RAG a lungo termine, l'AI risponde con estrema precisione
-                basandosi sui tuoi dati.
+                Usa listini, procedure e PDF che gli fornisci per darti risposte
+                coerenti con la tua attività.
               </p>
             </div>
 
@@ -846,31 +845,98 @@ function Home() {
                 <Shield className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-bold text-white mb-3">
-                Massima Sicurezza e Privacy
+                Sei tu a decidere cosa può fare
               </h3>
               <p className="text-zinc-400 text-sm leading-relaxed">
-                Accessi tramite OAuth 2.0 e permessi configurabili. Colleghi
-                solo gli strumenti necessari e mantieni il controllo sulle
-                automazioni.
+                Colleghi solo gli strumenti necessari. Le attività delicate
+                possono richiedere la tua conferma prima di essere eseguite.
               </p>
             </div>
           </div>
         </div>
       </section>
 
+      {/* Everything included */}
+      <section
+        id="tutto-incluso"
+        className="border-y border-zinc-900 bg-zinc-900/20 px-4 py-20 sm:px-6 md:py-24"
+      >
+        <div className="mx-auto max-w-6xl">
+          <div className="mx-auto mb-12 max-w-3xl text-center">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-brand-500/30 bg-brand-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand-300">
+              Un solo canone, nessun costo tecnico nascosto
+            </div>
+            <h2 className="mb-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+              Non devi comprare nient'altro
+            </h2>
+            <p className="text-base leading-relaxed text-zinc-400 sm:text-lg">
+              Pensiamo noi alla parte tecnica. Tu scegli il piano e usi il
+              servizio: niente account separati, fatture aggiuntive o
+              infrastruttura da gestire.
+            </p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                icon: Database,
+                title: "Server e VPS",
+                text: "Hosting, infrastruttura e gestione tecnica sono inclusi.",
+              },
+              {
+                icon: Brain,
+                title: "Modelli IA e token",
+                text: "Accesso ai modelli e consumi previsti dal piano sono inclusi.",
+              },
+              {
+                icon: Shield,
+                title: "Manutenzione",
+                text: "Controlli, correzioni e continuità del servizio sono compresi.",
+              },
+              {
+                icon: Sparkles,
+                title: "Nuove funzioni",
+                text: "Aggiornamenti periodici e nuove abilità del tuo piano sono inclusi.",
+              },
+            ].map((item) => {
+              const IncludedIcon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="rounded-2xl border border-zinc-800 bg-zinc-950/60 p-6"
+                >
+                  <div className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-brand-500/10 text-brand-400">
+                    <IncludedIcon className="h-5 w-5" />
+                  </div>
+                  <h3 className="mb-2 font-bold text-white">{item.title}</h3>
+                  <p className="text-sm leading-relaxed text-zinc-400">
+                    {item.text}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+
+          <p className="mt-8 text-center text-sm font-semibold text-brand-300">
+            Tu paghi il piano scelto. Alla tecnologia pensiamo noi.
+          </p>
+        </div>
+      </section>
       {/* Pricing Section */}
       <section id="prezzi" className="py-24 md:py-32 px-6 relative">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-20">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/30 text-brand-300 text-xs font-semibold mb-6 uppercase tracking-wider">
-              Piani Semplici, Senza Sorprese
+              Un prezzo chiaro, tutto compreso
             </div>
             <h2 className="text-3xl sm:text-4xl font-extrabold mb-4 tracking-tight text-white">
-              Scegli il livello del tuo collaboratore AI
+              Scegli quanto aiuto vuoi ricevere
             </h2>
             <p className="text-zinc-400 text-lg leading-relaxed">
-              Tutti i piani includono un periodo di attivazione assistito.
-              Prezzi trasparenti con setup una tantum + abbonamento mensile.
+              Il setup iniziale serve a preparare il servizio. Nel canone
+              mensile sono già compresi server, VPS, modelli di IA, token e
+              consumi previsti dal piano, manutenzione e aggiornamenti
+              periodici.
             </p>
           </div>
 
@@ -903,28 +969,28 @@ function Home() {
                   <li className="flex items-start gap-3">
                     <Check className="w-5 h-5 text-brand-500 shrink-0 mt-0.5" />
                     <span>
-                      <strong>1 Agente Virtuale</strong> dedicato
+                      <strong>1 assistente digitale</strong> dedicato
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
                     <Check className="w-5 h-5 text-brand-500 shrink-0 mt-0.5" />
-                    <span>Integrazione Google Calendar & Gmail</span>
+                    <span>Aiuto con agenda ed email</span>
                   </li>
                   <li className="flex items-start gap-3">
                     <Check className="w-5 h-5 text-brand-500 shrink-0 mt-0.5" />
-                    <span>Archiviazione Documenti Drive</span>
+                    <span>Organizzazione dei documenti</span>
                   </li>
                   <li className="flex items-start gap-3">
                     <Check className="w-5 h-5 text-brand-500 shrink-0 mt-0.5" />
                     <span>Connessione WhatsApp o Telegram</span>
                   </li>
-                  <li className="flex items-start gap-3 text-zinc-500">
-                    <Minus className="w-5 h-5 shrink-0 mt-0.5" />
-                    <span>Memoria RAG (knowledge base PDF)</span>
+                  <li className="flex items-start gap-3">
+                    <Check className="w-5 h-5 text-brand-500 shrink-0 mt-0.5" />
+                    <span>Server, modelli di IA, token e consumi inclusi</span>
                   </li>
-                  <li className="flex items-start gap-3 text-zinc-500">
-                    <Minus className="w-5 h-5 shrink-0 mt-0.5" />
-                    <span>Supporto prioritario 1-to-1</span>
+                  <li className="flex items-start gap-3">
+                    <Check className="w-5 h-5 text-brand-500 shrink-0 mt-0.5" />
+                    <span>Manutenzione e aggiornamenti periodici inclusi</span>
                   </li>
                 </ul>
               </div>
@@ -933,7 +999,7 @@ function Home() {
                 to="/roi"
                 className="w-full text-center py-3.5 px-4 rounded-xl text-sm font-bold bg-zinc-800 hover:bg-zinc-700 text-white transition-all shadow-md"
               >
-                Scopri i piani
+                Calcola le ore che puoi liberare
               </Link>
             </div>
 
@@ -974,26 +1040,25 @@ function Home() {
                   </li>
                   <li className="flex items-start gap-3">
                     <Check className="w-5 h-5 text-brand-400 shrink-0 mt-0.5" />
-                    <span>Integrazione Google Workspace completa</span>
+                    <span>Email, agenda e documenti collegati</span>
                   </li>
                   <li className="flex items-start gap-3">
                     <Check className="w-5 h-5 text-brand-400 shrink-0 mt-0.5" />
-                    <span>Integrazione Trello, Asana & CRM</span>
+                    <span>Aggiornamento di clienti e attività</span>
                   </li>
                   <li className="flex items-start gap-3">
                     <Check className="w-5 h-5 text-brand-400 shrink-0 mt-0.5" />
-                    <span>Connessione WhatsApp + Telegram</span>
+                    <span>Uso semplice da WhatsApp o Telegram</span>
                   </li>
                   <li className="flex items-start gap-3">
                     <Check className="w-5 h-5 text-brand-400 shrink-0 mt-0.5" />
                     <span>
-                      <strong>Memoria RAG & caricamento PDF</strong> (Allena
-                      l'AI)
+                      <strong>Risposte basate sui tuoi documenti</strong>
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
                     <Check className="w-5 h-5 text-brand-400 shrink-0 mt-0.5" />
-                    <span>Supporto prioritario e Setup guidato</span>
+                    <span>Server, IA, consumi e aggiornamenti inclusi</span>
                   </li>
                 </ul>
               </div>
@@ -1002,7 +1067,7 @@ function Home() {
                 to="/roi"
                 className="w-full text-center py-4 px-4 rounded-xl text-sm font-bold bg-gradient-to-r from-brand-600 to-blue-500 hover:from-brand-500 hover:to-blue-400 text-white transition-all shadow-lg shadow-brand-500/20"
               >
-                Calcola il ROI
+                Calcola il risparmio
               </Link>
             </div>
 
@@ -1013,7 +1078,7 @@ function Home() {
                   Enterprise
                 </h3>
                 <p className="text-zinc-500 text-xs mb-6">
-                  Per aziende strutturate con flussi ed ERP personalizzati.
+                  Per aziende con processi e gestionali da collegare su misura.
                 </p>
 
                 <div className="border-b border-zinc-850 pb-6 mb-6">
@@ -1040,22 +1105,21 @@ function Home() {
                   </li>
                   <li className="flex items-start gap-3">
                     <Check className="w-5 h-5 text-brand-500 shrink-0 mt-0.5" />
+                    <span>Collegamenti su misura ai gestionali aziendali</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <Check className="w-5 h-5 text-brand-500 shrink-0 mt-0.5" />
+                    <span>Risposte basate sui documenti aziendali</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <Check className="w-5 h-5 text-brand-500 shrink-0 mt-0.5" />
                     <span>
-                      Integrazioni ERP, Database e CRM aziendali (Hubspot,
-                      Salesforce, SAP)
+                      Server dedicato, modelli di IA e consumi inclusi
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
                     <Check className="w-5 h-5 text-brand-500 shrink-0 mt-0.5" />
-                    <span>Knowledge Base custom integrata</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <Check className="w-5 h-5 text-brand-500 shrink-0 mt-0.5" />
-                    <span>Hosting dedicato su server privato</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <Check className="w-5 h-5 text-brand-500 shrink-0 mt-0.5" />
-                    <span>SLA di risposta e supporto 24/7 dedicato</span>
+                    <span>Assistenza dedicata con tempi concordati</span>
                   </li>
                   <li className="flex items-start gap-3">
                     <Check className="w-5 h-5 text-brand-500 shrink-0 mt-0.5" />
@@ -1068,7 +1132,7 @@ function Home() {
                 to="/roi"
                 className="w-full text-center py-3.5 px-4 rounded-xl text-sm font-bold bg-zinc-800 hover:bg-zinc-700 text-white transition-all shadow-md"
               >
-                Calcola il ROI
+                Calcola il risparmio
               </Link>
             </div>
           </div>
@@ -1097,15 +1161,15 @@ function Home() {
           <div className="space-y-4">
             {[
               {
-                q: "Come fa il Dipendente Virtuale ad accedere ai miei dati aziendali?",
-                a: "L'accesso avviene in modo completamente sicuro tramite OAuth 2.0 (l'autenticazione ufficiale Google). Tu decidi quali strumenti collegare. L'AI leggerà solo ciò che è necessario per eseguire i tuoi ordini e i dati non verranno mai usati per addestrare modelli esterni.",
+                q: "Come accede ai miei strumenti di lavoro?",
+                a: "Sei tu a scegliere quali strumenti collegare e quali attività può svolgere. Per le azioni più delicate puoi richiedere una conferma prima che proceda.",
               },
               {
                 q: "Devo configurare un nuovo numero di telefono?",
                 a: "Dipende dal canale e dalla configurazione scelta. Durante l'avvio verifichiamo insieme se collegare un numero esistente o usare un canale dedicato.",
               },
               {
-                q: "Qual è la precisione dell'AI? Risponde in modo corretto?",
+                q: "L'intelligenza artificiale può sbagliare?",
                 a: "L'AI può commettere errori. Per questo definiamo fonti, limiti e passaggi di approvazione: le azioni sensibili possono restare in bozza finché non le confermi.",
               },
               {
@@ -1113,8 +1177,16 @@ function Home() {
                 a: "I tempi dipendono dagli strumenti e dai flussi da collegare. Le configurazioni semplici partono rapidamente; quelle personalizzate vengono pianificate con un avvio guidato.",
               },
               {
+                q: "Devo pagare a parte server, VPS, modelli di IA o token?",
+                a: "No. Nel canone sono inclusi l'infrastruttura, il server o VPS, l'accesso ai modelli di IA e i token o consumi previsti dal piano. Non devi aprire o gestire abbonamenti tecnici separati.",
+              },
+              {
+                q: "Gli aggiornamenti e le nuove funzioni sono inclusi?",
+                a: "Sì. Manutenzione, miglioramenti periodici e nuove abilità che rendiamo disponibili per il tuo piano sono inclusi nel canone, senza costi tecnici aggiuntivi.",
+              },
+              {
                 q: "È previsto un contratto di vincolo temporale?",
-                a: "Nessun vincolo! Puoi decidere di disattivare l'abbonamento mensile in qualsiasi momento direttamente dalla tua area clienti. Il setup iniziale copre il nostro affiancamento dedicato e l'attivazione dell'infrastruttura di memoria.",
+                a: "Nessun vincolo! Puoi decidere di disattivare l'abbonamento mensile in qualsiasi momento direttamente dalla tua area clienti. Il setup iniziale copre la preparazione del servizio e il nostro affiancamento per farlo partire nel modo corretto.",
               },
             ].map((item, idx) => (
               <div
@@ -1161,14 +1233,13 @@ function Home() {
           <Sparkles className="w-12 h-12 text-brand-400 mx-auto mb-6 animate-pulse" />
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-6 tracking-tight leading-[1.2]">
-            Fai il salto di qualità.
+            Quanto tempo puoi liberare ogni settimana?
             <br />
-            Assumi Personale Artificiale.
+            Partiamo dalle attività che ti rallentano.
           </h2>
           <p className="text-zinc-300 text-base md:text-lg mb-10 max-w-2xl mx-auto leading-relaxed">
-            Smetti di perdere ore dietro a compiti ripetitivi. Affida l'agenda,
-            l'archiviazione e le email ad un dipendente virtuale efficiente,
-            puntuale e instancabile.
+            Calcola il valore delle ore dedicate a email, agenda, documenti e
+            aggiornamenti manuali. Poi scegli quanto lavoro vuoi delegare.
           </p>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4">
@@ -1176,7 +1247,7 @@ function Home() {
               href="#prezzi"
               className="px-8 py-4 rounded-xl text-base font-bold bg-gradient-to-r from-brand-600 to-blue-500 hover:from-brand-500 hover:to-blue-400 text-white shadow-xl shadow-brand-500/20 flex items-center justify-center gap-2 group transition-all"
             >
-              Guarda i Piani & Prezzi
+              Scopri il canone tutto incluso
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </a>
             <Link
@@ -1189,7 +1260,7 @@ function Home() {
 
           <div className="flex items-center justify-center gap-2 mt-8 text-xs text-zinc-500">
             <Shield className="w-4 h-4 text-zinc-600" />
-            Configurazione guidata • Accessi controllati • Nessun nuovo software
+            Configurazione guidata • Per ciò che conta • Nessun nuovo software
             da imparare
           </div>
         </div>
@@ -1209,10 +1280,10 @@ function Home() {
           <div className="flex flex-col items-center md:items-end gap-4">
             <div className="flex flex-wrap justify-center gap-6 text-xs text-zinc-500 font-medium">
               <a
-                href="#come-funziona"
+                href="#caratteristiche"
                 className="hover:text-zinc-300 transition-colors"
               >
-                Come funziona
+                Scopri come ti aiuta
               </a>
               <a
                 href="#caratteristiche"
@@ -1230,7 +1301,7 @@ function Home() {
                 FAQ
               </a>
               <Link to="/roi" className="hover:text-zinc-300 transition-colors">
-                Calcolatore ROI
+                Calcolatore del risparmio
               </Link>
             </div>
 
